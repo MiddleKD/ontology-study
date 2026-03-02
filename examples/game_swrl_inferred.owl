@@ -1,0 +1,272 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://example.org/game_swrl.owl"
+         xmlns="http://example.org/game_swrl.owl#"
+         xmlns:swrl="http://www.w3.org/2003/11/swrl#">
+
+<owl:Ontology rdf:about="http://example.org/game_swrl.owl"/>
+
+<owl:ObjectProperty rdf:about="#inDropTable">
+  <rdfs:domain rdf:resource="#Item"/>
+  <rdfs:range rdf:resource="#DropTable"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#droppedBy">
+  <rdfs:domain rdf:resource="#DropTable"/>
+  <rdfs:range rdf:resource="#Monster"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasRank">
+  <rdfs:domain rdf:resource="#Monster"/>
+  <rdfs:range rdf:resource="#MonsterRank"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#obtainedFromMonster">
+  <rdfs:domain rdf:resource="#Item"/>
+  <rdfs:range rdf:resource="#Monster"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#droppedByRank">
+  <rdfs:domain rdf:resource="#Item"/>
+  <rdfs:range rdf:resource="#MonsterRank"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#hasName">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasLevel">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasAttack">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Item"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#tier">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#MonsterRank"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#Item">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#DropTable">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Monster">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#MonsterRank">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#BossRank">
+  <rdf:type rdf:resource="#MonsterRank"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Boss</hasName>
+  <tier rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</tier>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EliteRank">
+  <rdf:type rdf:resource="#MonsterRank"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Elite</hasName>
+  <tier rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</tier>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Dragon">
+  <rdf:type rdf:resource="#Monster"/>
+  <hasRank rdf:resource="#BossRank"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dragon</hasName>
+  <hasLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">55</hasLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Troll">
+  <rdf:type rdf:resource="#Monster"/>
+  <hasRank rdf:resource="#EliteRank"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Troll</hasName>
+  <hasLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">30</hasLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Goblin">
+  <rdf:type rdf:resource="#Monster"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Goblin</hasName>
+  <hasLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</hasLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DragonDropTable">
+  <rdf:type rdf:resource="#DropTable"/>
+  <droppedBy rdf:resource="#Dragon"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dragon Drop Table</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#TrollDropTable">
+  <rdf:type rdf:resource="#DropTable"/>
+  <droppedBy rdf:resource="#Troll"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Troll Drop Table</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#GoblinDropTable">
+  <rdf:type rdf:resource="#DropTable"/>
+  <droppedBy rdf:resource="#Goblin"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Goblin Drop Table</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Excalibur">
+  <rdf:type rdf:resource="#Item"/>
+  <inDropTable rdf:resource="#DragonDropTable"/>
+  <obtainedFromMonster rdf:resource="#Dragon"/>
+  <droppedByRank rdf:resource="#BossRank"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Excalibur</hasName>
+  <hasLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">50</hasLevel>
+  <hasAttack rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">150</hasAttack>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SteelAxe">
+  <rdf:type rdf:resource="#Item"/>
+  <inDropTable rdf:resource="#TrollDropTable"/>
+  <obtainedFromMonster rdf:resource="#Troll"/>
+  <droppedByRank rdf:resource="#EliteRank"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Steel Axe</hasName>
+  <hasLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">25</hasLevel>
+  <hasAttack rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">80</hasAttack>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#IronSword">
+  <rdf:type rdf:resource="#Item"/>
+  <inDropTable rdf:resource="#GoblinDropTable"/>
+  <obtainedFromMonster rdf:resource="#Goblin"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Iron Sword</hasName>
+  <hasLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</hasLevel>
+  <hasAttack rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">30</hasAttack>
+</owl:NamedIndividual>
+
+<swrl:Variable rdf:about="urn:swrl#i"/>
+
+<swrl:Variable rdf:about="urn:swrl#dt"/>
+
+<swrl:Variable rdf:about="urn:swrl#m"/>
+
+<swrl:Variable rdf:about="urn:swrl#r"/>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Item"/>
+          <swrl:argument1 rdf:resource="urn:swrl#i"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#inDropTable"/>
+              <swrl:argument1 rdf:resource="urn:swrl#i"/>
+              <swrl:argument2 rdf:resource="urn:swrl#dt"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#droppedBy"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#dt"/>
+                  <swrl:argument2 rdf:resource="urn:swrl#m"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:IndividualPropertyAtom>
+                      <swrl:propertyPredicate rdf:resource="#hasRank"/>
+                      <swrl:argument1 rdf:resource="urn:swrl#m"/>
+                      <swrl:argument2 rdf:resource="urn:swrl#r"/>
+                    </swrl:IndividualPropertyAtom>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#droppedByRank"/>
+          <swrl:argument1 rdf:resource="urn:swrl#i"/>
+          <swrl:argument2 rdf:resource="urn:swrl#r"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Item"/>
+          <swrl:argument1 rdf:resource="urn:swrl#i"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#inDropTable"/>
+              <swrl:argument1 rdf:resource="urn:swrl#i"/>
+              <swrl:argument2 rdf:resource="urn:swrl#dt"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#droppedBy"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#dt"/>
+                  <swrl:argument2 rdf:resource="urn:swrl#m"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#obtainedFromMonster"/>
+          <swrl:argument1 rdf:resource="urn:swrl#i"/>
+          <swrl:argument2 rdf:resource="urn:swrl#m"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+
+</rdf:RDF>

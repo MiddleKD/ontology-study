@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns="http://example.org/game_chain.owl#"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="http://example.org/game_chain.owl#hasHP">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/game_chain.owl#Monster"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/game_chain.owl#Goblin">
+    <rdf:type rdf:resource="http://example.org/game_chain.owl#Monster"/>
+    <hasName>Goblin</hasName>
+    <hasLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</hasLevel>
+    <hasHP rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</hasHP>
+    <hasRank rdf:resource="http://example.org/game_chain.owl#NormalRank"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/game_chain.owl#DragonKing">
+    <rdf:type rdf:resource="http://example.org/game_chain.owl#Monster"/>
+    <hasName>Dragon King</hasName>
+    <hasLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">70</hasLevel>
+    <hasHP rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10000</hasHP>
+    <hasRank rdf:resource="http://example.org/game_chain.owl#BossRank"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/game_chain.owl#IronSword">
+    <rdf:type rdf:resource="http://example.org/game_chain.owl#Item"/>
+    <hasName>Iron Sword</hasName>
+    <hasLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</hasLevel>
+    <hasAttack rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">30</hasAttack>
+    <inDropTable rdf:resource="http://example.org/game_chain.owl#GoblinDropTable"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/game_chain.owl#Troll">
+    <rdf:type rdf:resource="http://example.org/game_chain.owl#Monster"/>
+    <hasName>Troll</hasName>
+    <hasLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">30</hasLevel>
+    <hasHP rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1500</hasHP>
+    <hasRank rdf:resource="http://example.org/game_chain.owl#EliteRank"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/game_chain.owl#EliteKillBonus">
+    <rdf:type rdf:resource="http://example.org/game_chain.owl#RankReward"/>
+    <goldBonus rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.2</goldBonus>
+    <expBonus rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</expBonus>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/game_chain.owl#goldBonus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/game_chain.owl#RankReward"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/game_chain.owl#EliteRank">
+    <rdf:type rdf:resource="http://example.org/game_chain.owl#MonsterRank"/>
+    <hasName>Elite</hasName>
+    <tier rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</tier>
+    <grantsReward rdf:resource="http://example.org/game_chain.owl#EliteKillBonus"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/game_chain.owl#DragonKingDropTable">
+    <rdf:type rdf:resource="http://example.org/game_chain.owl#DropTable"/>
+    <hasName>Dragon King Drop Table</hasName>
+    <droppedBy rdf:resource="http://example.org/game_chain.owl#DragonKing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/game_chain.owl#Excalibur">
+    <rdf:type rdf:resource="http://example.org/game_chain.owl#Item"/>
+    <hasName>Excalibur</hasName>
+    <hasLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">50</hasLevel>
+    <hasAttack rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">150</hasAttack>
+    <inDropTable rdf:resource="http://example.org/game_chain.owl#DragonDropTable"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/game_chain.owl#inDropTable">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/game_chain.owl#Item"/>
+    <rdfs:range rdf:resource="http://example.org/game_chain.owl#DropTable"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/game_chain.owl#GoblinDropTable">
+    <rdf:type rdf:resource="http://example.org/game_chain.owl#DropTable"/>
+    <hasName>Goblin Drop Table</hasName>
+    <droppedBy rdf:resource="http://example.org/game_chain.owl#Goblin"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/game_chain.owl#TrollDropTable">
+    <rdf:type rdf:resource="http://example.org/game_chain.owl#DropTable"/>
+    <hasName>Troll Drop Table</hasName>
+    <droppedBy rdf:resource="http://example.org/game_chain.owl#Troll"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/game_chain.owl#droppedByRank">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/game_chain.owl#Item"/>
+    <rdfs:range rdf:resource="http://example.org/game_chain.owl#MonsterRank"/>
+    <owl:propertyChainAxiom rdf:nodeID="ne4bb9d877c0943ec8d08e21047a6ec52b3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/game_chain.owl#BossRank">
+    <rdf:type rdf:resource="http://example.org/game_chain.owl#MonsterRank"/>
+    <hasName>Boss</hasName>
+    <tier rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</tier>
+    <grantsReward rdf:resource="http://example.org/game_chain.owl#BossKillBonus"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/game_chain.owl#DragonDropTable">
+    <rdf:type rdf:resource="http://example.org/game_chain.owl#DropTable"/>
+    <hasName>Dragon Drop Table</hasName>
+    <droppedBy rdf:resource="http://example.org/game_chain.owl#Dragon"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="ne4bb9d877c0943ec8d08e21047a6ec52b7">
+    <rdf:first rdf:resource="http://example.org/game_chain.owl#droppedBy"/>
+    <rdf:rest rdf:nodeID="ne4bb9d877c0943ec8d08e21047a6ec52b8"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="ne4bb9d877c0943ec8d08e21047a6ec52b8">
+    <rdf:first rdf:resource="http://example.org/game_chain.owl#hasRank"/>
+    <rdf:rest rdf:nodeID="ne4bb9d877c0943ec8d08e21047a6ec52b9"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/game_chain.owl#NormalRank">
+    <rdf:type rdf:resource="http://example.org/game_chain.owl#MonsterRank"/>
+    <hasName>Normal</hasName>
+    <tier rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</tier>
+    <grantsReward rdf:resource="http://example.org/game_chain.owl#NormalKillBonus"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/game_chain.owl#Item">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/game_chain.owl#SteelAxe">
+    <rdf:type rdf:resource="http://example.org/game_chain.owl#Item"/>
+    <hasName>Steel Axe</hasName>
+    <hasLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">25</hasLevel>
+    <hasAttack rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">80</hasAttack>
+    <inDropTable rdf:resource="http://example.org/game_chain.owl#TrollDropTable"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="ne4bb9d877c0943ec8d08e21047a6ec52b4">
+    <rdf:first rdf:resource="http://example.org/game_chain.owl#droppedBy"/>
+    <rdf:rest rdf:nodeID="ne4bb9d877c0943ec8d08e21047a6ec52b5"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/game_chain.owl#NormalKillBonus">
+    <rdf:type rdf:resource="http://example.org/game_chain.owl#RankReward"/>
+    <goldBonus rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</goldBonus>
+    <expBonus rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</expBonus>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/game_chain.owl#BossKillBonus">
+    <rdf:type rdf:resource="http://example.org/game_chain.owl#RankReward"/>
+    <goldBonus rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</goldBonus>
+    <expBonus rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.0</expBonus>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/game_chain.owl#obtainedFromMonster">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/game_chain.owl#Item"/>
+    <rdfs:range rdf:resource="http://example.org/game_chain.owl#Monster"/>
+    <owl:propertyChainAxiom rdf:nodeID="ne4bb9d877c0943ec8d08e21047a6ec52b1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/game_chain.owl#Monster">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/game_chain.owl">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/game_chain.owl#tier">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/game_chain.owl#MonsterRank"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="ne4bb9d877c0943ec8d08e21047a6ec52b1">
+    <rdf:first rdf:resource="http://example.org/game_chain.owl#inDropTable"/>
+    <rdf:rest rdf:nodeID="ne4bb9d877c0943ec8d08e21047a6ec52b2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/game_chain.owl#grantsReward">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/game_chain.owl#MonsterRank"/>
+    <rdfs:range rdf:resource="http://example.org/game_chain.owl#RankReward"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/game_chain.owl#hasName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/game_chain.owl#RankReward">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/game_chain.owl#expBonus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/game_chain.owl#RankReward"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/game_chain.owl#hasLevel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/game_chain.owl#LegendarySword">
+    <rdf:type rdf:resource="http://example.org/game_chain.owl#Item"/>
+    <hasName>Legendary Sword</hasName>
+    <hasLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</hasLevel>
+    <hasAttack rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">200</hasAttack>
+    <inDropTable rdf:resource="http://example.org/game_chain.owl#DragonKingDropTable"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/game_chain.owl#hasAttack">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/game_chain.owl#Item"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/game_chain.owl#Dragon">
+    <rdf:type rdf:resource="http://example.org/game_chain.owl#Monster"/>
+    <hasName>Dragon</hasName>
+    <hasLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">55</hasLevel>
+    <hasHP rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5000</hasHP>
+    <hasRank rdf:resource="http://example.org/game_chain.owl#BossRank"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="ne4bb9d877c0943ec8d08e21047a6ec52b9">
+    <rdf:first rdf:resource="http://example.org/game_chain.owl#grantsReward"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="ne4bb9d877c0943ec8d08e21047a6ec52b5">
+    <rdf:first rdf:resource="http://example.org/game_chain.owl#hasRank"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="ne4bb9d877c0943ec8d08e21047a6ec52b2">
+    <rdf:first rdf:resource="http://example.org/game_chain.owl#droppedBy"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="ne4bb9d877c0943ec8d08e21047a6ec52b3">
+    <rdf:first rdf:resource="http://example.org/game_chain.owl#inDropTable"/>
+    <rdf:rest rdf:nodeID="ne4bb9d877c0943ec8d08e21047a6ec52b4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/game_chain.owl#hasRank">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/game_chain.owl#Monster"/>
+    <rdfs:range rdf:resource="http://example.org/game_chain.owl#MonsterRank"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/game_chain.owl#droppedBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/game_chain.owl#DropTable"/>
+    <rdfs:range rdf:resource="http://example.org/game_chain.owl#Monster"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/game_chain.owl#earnedWithReward">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/game_chain.owl#Item"/>
+    <rdfs:range rdf:resource="http://example.org/game_chain.owl#RankReward"/>
+    <owl:propertyChainAxiom rdf:nodeID="ne4bb9d877c0943ec8d08e21047a6ec52b6"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="ne4bb9d877c0943ec8d08e21047a6ec52b6">
+    <rdf:first rdf:resource="http://example.org/game_chain.owl#inDropTable"/>
+    <rdf:rest rdf:nodeID="ne4bb9d877c0943ec8d08e21047a6ec52b7"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/game_chain.owl#DropTable">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/game_chain.owl#MonsterRank">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+</rdf:RDF>

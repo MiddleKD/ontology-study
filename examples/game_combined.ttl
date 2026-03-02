@@ -1,0 +1,171 @@
+@prefix game: <http://example.org/game#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/game> a owl:Ontology ;
+    rdfs:label "Game Item Ontology" ;
+    rdfs:comment "게임 아이템, 몬스터, 드랍 테이블 온톨로지 스키마" .
+
+game:PowerfulWeapon a owl:Class ;
+    rdfs:label "Powerful Weapon" ;
+    rdfs:subClassOf game:Weapon ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( game:Weapon [ a owl:Restriction ;
+                        owl:onProperty game:hasAttack ;
+                        owl:someValuesFrom [ a rdfs:Datatype ;
+                                owl:onDatatype xsd:integer ;
+                                owl:withRestrictions ( [ xsd:minInclusive 100 ] ) ] ] ) ] .
+
+game:RareItem a owl:Class ;
+    rdfs:label "Rare Item" ;
+    rdfs:subClassOf game:Item ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( game:Item [ a owl:Restriction ;
+                        owl:onProperty game:droppedBy ;
+                        owl:someValuesFrom game:BossMonster ] ) ] .
+
+game:belongsToMonster a owl:ObjectProperty ;
+    rdfs:label "belongsToMonster" ;
+    rdfs:domain game:DropTable ;
+    rdfs:range game:Monster .
+
+game:hasHP a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "hasHP" ;
+    rdfs:domain game:Monster ;
+    rdfs:range xsd:integer .
+
+game:hasName a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "hasName" ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:string .
+
+game:inDropTable a owl:ObjectProperty ;
+    rdfs:label "inDropTable" ;
+    rdfs:domain game:Item ;
+    rdfs:range game:DropTable .
+
+game:itemID a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "itemID" ;
+    rdfs:domain game:Item ;
+    rdfs:range xsd:string .
+
+game:item_I001 a game:Weapon ;
+    game:droppedBy game:monster_M001 ;
+    game:hasAttack 150 ;
+    game:hasLevel 50 ;
+    game:hasName "Excalibur" ;
+    game:itemID "I001" .
+
+game:item_I002 a game:Weapon ;
+    game:droppedBy game:monster_M002 ;
+    game:hasAttack 200 ;
+    game:hasLevel 60 ;
+    game:hasName "LegendarySword" ;
+    game:itemID "I002" .
+
+game:item_I003 a game:Weapon ;
+    game:droppedBy game:monster_M003 ;
+    game:hasAttack 80 ;
+    game:hasLevel 25 ;
+    game:hasName "SteelAxe" ;
+    game:itemID "I003" .
+
+game:item_I004 a game:Weapon ;
+    game:droppedBy game:monster_M004 ;
+    game:hasAttack 30 ;
+    game:hasLevel 10 ;
+    game:hasName "IronSword" ;
+    game:itemID "I004" .
+
+game:item_I005 a game:Weapon ;
+    game:droppedBy game:monster_M004 ;
+    game:hasAttack 15 ;
+    game:hasLevel 1 ;
+    game:hasName "WoodenBow" ;
+    game:itemID "I005" .
+
+game:monsterID a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "monsterID" ;
+    rdfs:domain game:Monster ;
+    rdfs:range xsd:string .
+
+game:monster_M005 a game:Monster ;
+    game:hasHP 50 ;
+    game:hasLevel 5 ;
+    game:hasName "Slime" ;
+    game:monsterID "M005" .
+
+game:BossMonster a owl:Class ;
+    rdfs:label "Boss Monster" ;
+    rdfs:subClassOf game:Monster ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( game:Monster [ a owl:Restriction ;
+                        owl:onProperty game:hasLevel ;
+                        owl:someValuesFrom [ a rdfs:Datatype ;
+                                owl:onDatatype xsd:integer ;
+                                owl:withRestrictions ( [ xsd:minInclusive 50 ] ) ] ] ) ] .
+
+game:droppedBy a owl:ObjectProperty ;
+    rdfs:label "droppedBy" ;
+    rdfs:comment "아이템을 드랍하는 몬스터" ;
+    rdfs:domain game:Item ;
+    rdfs:range game:Monster .
+
+game:hasAttack a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "hasAttack" ;
+    rdfs:domain game:Weapon ;
+    rdfs:range xsd:integer .
+
+game:hasLevel a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "hasLevel" ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:integer .
+
+game:monster_M001 a game:Monster ;
+    game:hasHP 5000 ;
+    game:hasLevel 55 ;
+    game:hasName "Dragon" ;
+    game:monsterID "M001" .
+
+game:monster_M002 a game:Monster ;
+    game:hasHP 10000 ;
+    game:hasLevel 70 ;
+    game:hasName "DragonKing" ;
+    game:monsterID "M002" .
+
+game:monster_M003 a game:Monster ;
+    game:hasHP 1500 ;
+    game:hasLevel 30 ;
+    game:hasName "Troll" ;
+    game:monsterID "M003" .
+
+game:DropTable a owl:Class ;
+    rdfs:label "DropTable" ;
+    rdfs:comment "드랍 테이블 (중간 노드)" .
+
+game:monster_M004 a game:Monster ;
+    game:hasHP 100 ;
+    game:hasLevel 15 ;
+    game:hasName "Goblin" ;
+    game:monsterID "M004" .
+
+game:Item a owl:Class ;
+    rdfs:label "Item" ;
+    rdfs:comment "게임 아이템" .
+
+game:Weapon a owl:Class ;
+    rdfs:label "Weapon" ;
+    rdfs:subClassOf game:Item .
+
+game:Monster a owl:Class ;
+    rdfs:label "Monster" ;
+    rdfs:comment "몬스터" .
+

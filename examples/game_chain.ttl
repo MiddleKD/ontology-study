@@ -1,0 +1,194 @@
+@prefix : <http://example.org/game_chain.owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ============================================================================
+# 온톨로지 선언
+# ============================================================================
+
+<http://example.org/game_chain.owl> a owl:Ontology .
+
+# ============================================================================
+# 클래스
+# ============================================================================
+
+:Item a owl:Class .
+:DropTable a owl:Class .
+:Monster a owl:Class .
+:MonsterRank a owl:Class .
+:RankReward a owl:Class .
+
+# ============================================================================
+# 기본 Object Properties (저수준)
+# ============================================================================
+
+:inDropTable a owl:ObjectProperty ;
+    rdfs:domain :Item ;
+    rdfs:range :DropTable .
+
+:droppedBy a owl:ObjectProperty ;
+    rdfs:domain :DropTable ;
+    rdfs:range :Monster .
+
+:hasRank a owl:ObjectProperty ;
+    rdfs:domain :Monster ;
+    rdfs:range :MonsterRank .
+
+:grantsReward a owl:ObjectProperty ;
+    rdfs:domain :MonsterRank ;
+    rdfs:range :RankReward .
+
+# ============================================================================
+# 🔥 Property Chain Axioms (핵심!)
+# ============================================================================
+
+# 2-hop: 아이템 → 드랍테이블 → 몬스터
+:obtainedFromMonster a owl:ObjectProperty ;
+    rdfs:domain :Item ;
+    rdfs:range :Monster ;
+    owl:propertyChainAxiom ( :inDropTable :droppedBy ) .
+
+# 3-hop: 아이템 → 드랍테이블 → 몬스터 → 등급
+:droppedByRank a owl:ObjectProperty ;
+    rdfs:domain :Item ;
+    rdfs:range :MonsterRank ;
+    owl:propertyChainAxiom ( :inDropTable :droppedBy :hasRank ) .
+
+# 4-hop: 아이템 → 드랍테이블 → 몬스터 → 등급 → 보상
+:earnedWithReward a owl:ObjectProperty ;
+    rdfs:domain :Item ;
+    rdfs:range :RankReward ;
+    owl:propertyChainAxiom ( :inDropTable :droppedBy :hasRank :grantsReward ) .
+
+# ============================================================================
+# Data Properties
+# ============================================================================
+
+:hasName a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:string .
+
+:hasLevel a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:integer .
+
+:hasAttack a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain :Item ;
+    rdfs:range xsd:integer .
+
+:hasHP a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain :Monster ;
+    rdfs:range xsd:integer .
+
+:tier a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain :MonsterRank ;
+    rdfs:range xsd:integer .
+
+:goldBonus a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain :RankReward ;
+    rdfs:range xsd:double .
+
+:expBonus a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain :RankReward ;
+    rdfs:range xsd:double .
+
+# ============================================================================
+# 인스턴스 (기존 데이터 그대로)
+# ============================================================================
+
+# === 등급 및 보상 ===
+:BossRank a :MonsterRank ;
+    :hasName "Boss" ;
+    :tier 3 ;
+    :grantsReward :BossKillBonus .
+
+:EliteRank a :MonsterRank ;
+    :hasName "Elite" ;
+    :tier 2 ;
+    :grantsReward :EliteKillBonus .
+
+:NormalRank a :MonsterRank ;
+    :hasName "Normal" ;
+    :tier 1 ;
+    :grantsReward :NormalKillBonus .
+
+:BossKillBonus a :RankReward ;
+    :goldBonus 0.5 ;
+    :expBonus 1.0 .
+
+:EliteKillBonus a :RankReward ;
+    :goldBonus 0.2 ;
+    :expBonus 0.5 .
+
+:NormalKillBonus a :RankReward ;
+    :goldBonus 0.0 ;
+    :expBonus 0.0 .
+
+# === 몬스터 ===
+:Dragon a :Monster ;
+    :hasName "Dragon" ;
+    :hasLevel 55 ;
+    :hasHP 5000 ;
+    :hasRank :BossRank .
+
+:DragonKing a :Monster ;
+    :hasName "Dragon King" ;
+    :hasLevel 70 ;
+    :hasHP 10000 ;
+    :hasRank :BossRank .
+
+:Troll a :Monster ;
+    :hasName "Troll" ;
+    :hasLevel 30 ;
+    :hasHP 1500 ;
+    :hasRank :EliteRank .
+
+:Goblin a :Monster ;
+    :hasName "Goblin" ;
+    :hasLevel 15 ;
+    :hasHP 100 ;
+    :hasRank :NormalRank .
+
+# === 드랍테이블 (중간 노드 - 그대로 유지) ===
+:DragonDropTable a :DropTable ;
+    :hasName "Dragon Drop Table" ;
+    :droppedBy :Dragon .
+
+:DragonKingDropTable a :DropTable ;
+    :hasName "Dragon King Drop Table" ;
+    :droppedBy :DragonKing .
+
+:TrollDropTable a :DropTable ;
+    :hasName "Troll Drop Table" ;
+    :droppedBy :Troll .
+
+:GoblinDropTable a :DropTable ;
+    :hasName "Goblin Drop Table" ;
+    :droppedBy :Goblin .
+
+# === 아이템 (기존 데이터 그대로) ===
+:Excalibur a :Item ;
+    :hasName "Excalibur" ;
+    :hasLevel 50 ;
+    :hasAttack 150 ;
+    :inDropTable :DragonDropTable .
+
+:LegendarySword a :Item ;
+    :hasName "Legendary Sword" ;
+    :hasLevel 60 ;
+    :hasAttack 200 ;
+    :inDropTable :DragonKingDropTable .
+
+:SteelAxe a :Item ;
+    :hasName "Steel Axe" ;
+    :hasLevel 25 ;
+    :hasAttack 80 ;
+    :inDropTable :TrollDropTable .
+
+:IronSword a :Item ;
+    :hasName "Iron Sword" ;
+    :hasLevel 10 ;
+    :hasAttack 30 ;
+    :inDropTable :GoblinDropTable .

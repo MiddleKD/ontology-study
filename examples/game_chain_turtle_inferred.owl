@@ -1,0 +1,268 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://example.org/game_chain.owl"
+         xmlns="http://example.org/game_chain.owl#">
+
+<owl:Ontology rdf:about="http://example.org/game_chain.owl"/>
+
+<owl:ObjectProperty rdf:about="#hasRank">
+  <rdfs:domain rdf:resource="#Monster"/>
+  <rdfs:range rdf:resource="#MonsterRank"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#inDropTable">
+  <rdfs:domain rdf:resource="#Item"/>
+  <rdfs:range rdf:resource="#DropTable"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#grantsReward">
+  <rdfs:domain rdf:resource="#MonsterRank"/>
+  <rdfs:range rdf:resource="#RankReward"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#droppedBy">
+  <rdfs:domain rdf:resource="#DropTable"/>
+  <rdfs:range rdf:resource="#Monster"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#droppedByRank">
+  <rdfs:domain rdf:resource="#Item"/>
+  <rdfs:range rdf:resource="#MonsterRank"/>
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="#inDropTable"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="#droppedBy"/>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first rdf:resource="#hasRank"/>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#obtainedFromMonster">
+  <rdfs:domain rdf:resource="#Item"/>
+  <rdfs:range rdf:resource="#Monster"/>
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="#inDropTable"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="#droppedBy"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#earnedWithReward">
+  <rdfs:domain rdf:resource="#Item"/>
+  <rdfs:range rdf:resource="#RankReward"/>
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="#inDropTable"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="#droppedBy"/>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first rdf:resource="#hasRank"/>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first rdf:resource="#grantsReward"/>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#hasHP">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Monster"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#goldBonus">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#RankReward"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#tier">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#MonsterRank"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasName">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#expBonus">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#RankReward"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasLevel">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasAttack">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Item"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#Monster"/>
+
+<owl:Class rdf:about="#Item"/>
+
+<owl:Class rdf:about="#RankReward"/>
+
+<owl:Class rdf:about="#MonsterRank"/>
+
+<owl:Class rdf:about="#DropTable"/>
+
+<Monster rdf:about="#Goblin">
+  <hasRank rdf:resource="#NormalRank"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Goblin</hasName>
+  <hasLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</hasLevel>
+  <hasHP rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</hasHP>
+</Monster>
+
+<MonsterRank rdf:about="#NormalRank">
+  <grantsReward rdf:resource="#NormalKillBonus"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Normal</hasName>
+  <tier rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</tier>
+</MonsterRank>
+
+<Monster rdf:about="#DragonKing">
+  <hasRank rdf:resource="#BossRank"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dragon King</hasName>
+  <hasLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">70</hasLevel>
+  <hasHP rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10000</hasHP>
+</Monster>
+
+<MonsterRank rdf:about="#BossRank">
+  <grantsReward rdf:resource="#BossKillBonus"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Boss</hasName>
+  <tier rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</tier>
+</MonsterRank>
+
+<Item rdf:about="#IronSword">
+  <inDropTable rdf:resource="#GoblinDropTable"/>
+  <obtainedFromMonster rdf:resource="#Goblin"/>
+  <earnedWithReward rdf:resource="#NormalKillBonus"/>
+  <droppedByRank rdf:resource="#NormalRank"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Iron Sword</hasName>
+  <hasLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</hasLevel>
+  <hasAttack rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">30</hasAttack>
+</Item>
+
+<DropTable rdf:about="#GoblinDropTable">
+  <droppedBy rdf:resource="#Goblin"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Goblin Drop Table</hasName>
+</DropTable>
+
+<Monster rdf:about="#Troll">
+  <hasRank rdf:resource="#EliteRank"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Troll</hasName>
+  <hasLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">30</hasLevel>
+  <hasHP rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1500</hasHP>
+</Monster>
+
+<MonsterRank rdf:about="#EliteRank">
+  <grantsReward rdf:resource="#EliteKillBonus"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Elite</hasName>
+  <tier rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</tier>
+</MonsterRank>
+
+<RankReward rdf:about="#EliteKillBonus">
+  <goldBonus rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.2</goldBonus>
+  <expBonus rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</expBonus>
+</RankReward>
+
+<DropTable rdf:about="#DragonKingDropTable">
+  <droppedBy rdf:resource="#DragonKing"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dragon King Drop Table</hasName>
+</DropTable>
+
+<Item rdf:about="#Excalibur">
+  <inDropTable rdf:resource="#DragonDropTable"/>
+  <obtainedFromMonster rdf:resource="#Dragon"/>
+  <earnedWithReward rdf:resource="#BossKillBonus"/>
+  <droppedByRank rdf:resource="#BossRank"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Excalibur</hasName>
+  <hasLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">50</hasLevel>
+  <hasAttack rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">150</hasAttack>
+</Item>
+
+<DropTable rdf:about="#DragonDropTable">
+  <droppedBy rdf:resource="#Dragon"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dragon Drop Table</hasName>
+</DropTable>
+
+<DropTable rdf:about="#TrollDropTable">
+  <droppedBy rdf:resource="#Troll"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Troll Drop Table</hasName>
+</DropTable>
+
+<RankReward rdf:about="#BossKillBonus">
+  <goldBonus rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</goldBonus>
+  <expBonus rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.0</expBonus>
+</RankReward>
+
+<Monster rdf:about="#Dragon">
+  <hasRank rdf:resource="#BossRank"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dragon</hasName>
+  <hasLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">55</hasLevel>
+  <hasHP rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5000</hasHP>
+</Monster>
+
+<RankReward rdf:about="#NormalKillBonus">
+  <goldBonus rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</goldBonus>
+  <expBonus rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</expBonus>
+</RankReward>
+
+<Item rdf:about="#SteelAxe">
+  <inDropTable rdf:resource="#TrollDropTable"/>
+  <obtainedFromMonster rdf:resource="#Troll"/>
+  <earnedWithReward rdf:resource="#EliteKillBonus"/>
+  <droppedByRank rdf:resource="#EliteRank"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Steel Axe</hasName>
+  <hasLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">25</hasLevel>
+  <hasAttack rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">80</hasAttack>
+</Item>
+
+<Item rdf:about="#LegendarySword">
+  <inDropTable rdf:resource="#DragonKingDropTable"/>
+  <obtainedFromMonster rdf:resource="#DragonKing"/>
+  <earnedWithReward rdf:resource="#BossKillBonus"/>
+  <droppedByRank rdf:resource="#BossRank"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Legendary Sword</hasName>
+  <hasLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</hasLevel>
+  <hasAttack rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">200</hasAttack>
+</Item>
+
+
+</rdf:RDF>

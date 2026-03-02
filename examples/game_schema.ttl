@@ -1,0 +1,145 @@
+@prefix : <http://example.org/game#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ============================================================================
+# 온톨로지 선언
+# ============================================================================
+
+<http://example.org/game> a owl:Ontology ;
+    rdfs:label "Game Item Ontology" ;
+    rdfs:comment "게임 아이템, 몬스터, 드랍 테이블 온톨로지 스키마" .
+
+# ============================================================================
+# 클래스 정의
+# ============================================================================
+
+:Item a owl:Class ;
+    rdfs:label "Item" ;
+    rdfs:comment "게임 아이템" .
+
+:Weapon a owl:Class ;
+    rdfs:subClassOf :Item ;
+    rdfs:label "Weapon" .
+
+:Monster a owl:Class ;
+    rdfs:label "Monster" ;
+    rdfs:comment "몬스터" .
+
+:DropTable a owl:Class ;
+    rdfs:label "DropTable" ;
+    rdfs:comment "드랍 테이블 (중간 노드)" .
+
+# ============================================================================
+# Object Properties
+# ============================================================================
+
+:droppedBy a owl:ObjectProperty ;
+    rdfs:domain :Item ;
+    rdfs:range :Monster ;
+    rdfs:label "droppedBy" ;
+    rdfs:comment "아이템을 드랍하는 몬스터" .
+
+:inDropTable a owl:ObjectProperty ;
+    rdfs:domain :Item ;
+    rdfs:range :DropTable ;
+    rdfs:label "inDropTable" .
+
+:belongsToMonster a owl:ObjectProperty ;
+    rdfs:domain :DropTable ;
+    rdfs:range :Monster ;
+    rdfs:label "belongsToMonster" .
+
+# ============================================================================
+# Data Properties
+# ============================================================================
+
+:hasName a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:string ;
+    rdfs:label "hasName" .
+
+:hasLevel a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:integer ;
+    rdfs:label "hasLevel" .
+
+:hasAttack a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain :Weapon ;
+    rdfs:range xsd:integer ;
+    rdfs:label "hasAttack" .
+
+:hasHP a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain :Monster ;
+    rdfs:range xsd:integer ;
+    rdfs:label "hasHP" .
+
+:itemID a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain :Item ;
+    rdfs:range xsd:string ;
+    rdfs:label "itemID" .
+
+:monsterID a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain :Monster ;
+    rdfs:range xsd:string ;
+    rdfs:label "monsterID" .
+
+# ============================================================================
+# 추론 규칙 (자동 분류)
+# ============================================================================
+
+:BossMonster a owl:Class ;
+    rdfs:subClassOf :Monster ;
+    rdfs:label "Boss Monster" ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            :Monster
+            [ a owl:Restriction ;
+              owl:onProperty :hasLevel ;
+              owl:someValuesFrom [
+                  a rdfs:Datatype ;
+                  owl:onDatatype xsd:integer ;
+                  owl:withRestrictions (
+                      [ xsd:minInclusive 50 ]
+                  )
+              ]
+            ]
+        )
+    ] .
+
+:RareItem a owl:Class ;
+    rdfs:subClassOf :Item ;
+    rdfs:label "Rare Item" ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            :Item
+            [ a owl:Restriction ;
+              owl:onProperty :droppedBy ;
+              owl:someValuesFrom :BossMonster
+            ]
+        )
+    ] .
+
+:PowerfulWeapon a owl:Class ;
+    rdfs:subClassOf :Weapon ;
+    rdfs:label "Powerful Weapon" ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            :Weapon
+            [ a owl:Restriction ;
+              owl:onProperty :hasAttack ;
+              owl:someValuesFrom [
+                  a rdfs:Datatype ;
+                  owl:onDatatype xsd:integer ;
+                  owl:withRestrictions (
+                      [ xsd:minInclusive 100 ]
+                  )
+              ]
+            ]
+        )
+    ] .

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<game_data>
+    <!-- 몬스터 목록 -->
+    <monsters>
+        <monster id="M001">
+            <name>Dragon</name>
+            <level>55</level>
+            <hp>5000</hp>
+        </monster>
+        <monster id="M002">
+            <name>DragonKing</name>
+            <level>70</level>
+            <hp>10000</hp>
+        </monster>
+        <monster id="M003">
+            <name>Troll</name>
+            <level>30</level>
+            <hp>1500</hp>
+        </monster>
+        <monster id="M004">
+            <name>Goblin</name>
+            <level>15</level>
+            <hp>100</hp>
+        </monster>
+        <monster id="M005">
+            <name>Slime</name>
+            <level>5</level>
+            <hp>50</hp>
+        </monster>
+    </monsters>
+
+    <!-- 아이템 목록 -->
+    <items>
+        <item id="I001">
+            <name>Excalibur</name>
+            <type>Weapon</type>
+            <level>50</level>
+            <attack>150</attack>
+        </item>
+        <item id="I002">
+            <name>LegendarySword</name>
+            <type>Weapon</type>
+            <level>60</level>
+            <attack>200</attack>
+        </item>
+        <item id="I003">
+            <name>SteelAxe</name>
+            <type>Weapon</type>
+            <level>25</level>
+            <attack>80</attack>
+        </item>
+        <item id="I004">
+            <name>IronSword</name>
+            <type>Weapon</type>
+            <level>10</level>
+            <attack>30</attack>
+        </item>
+        <item id="I005">
+            <name>WoodenBow</name>
+            <type>Weapon</type>
+            <level>1</level>
+            <attack>15</attack>
+        </item>
+    </items>
+
+    <!-- 드랍 테이블 -->
+    <drop_tables>
+        <drop_table>
+            <item_id>I001</item_id>
+            <monster_id>M001</monster_id>
+            <drop_rate>0.01</drop_rate>
+        </drop_table>
+        <drop_table>
+            <item_id>I002</item_id>
+            <monster_id>M002</monster_id>
+            <drop_rate>0.005</drop_rate>
+        </drop_table>
+        <drop_table>
+            <item_id>I003</item_id>
+            <monster_id>M003</monster_id>
+            <drop_rate>0.05</drop_rate>
+        </drop_table>
+        <drop_table>
+            <item_id>I004</item_id>
+            <monster_id>M004</monster_id>
+            <drop_rate>0.1</drop_rate>
+        </drop_table>
+        <drop_table>
+            <item_id>I005</item_id>
+            <monster_id>M004</monster_id>
+            <drop_rate>0.2</drop_rate>
+        </drop_table>
+    </drop_tables>
+</game_data>

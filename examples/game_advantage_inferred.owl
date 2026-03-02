@@ -1,0 +1,260 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://example.org/game_advantage.owl"
+         xmlns="http://example.org/game_advantage.owl#">
+
+<owl:Ontology rdf:about="http://example.org/game_advantage.owl"/>
+
+<owl:ObjectProperty rdf:about="#droppedBy">
+  <rdfs:domain rdf:resource="#Item"/>
+  <rdfs:range rdf:resource="#Monster"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#hasLevel">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasAttack">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Weapon"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasHP">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Monster"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#Item">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Weapon">
+  <rdfs:subClassOf rdf:resource="#Item"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Monster">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#BossMonster">
+  <rdfs:subClassOf rdf:resource="#Monster"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Monster"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasLevel"/>
+          <owl:someValuesFrom>
+            <rdfs:Datatype>
+              <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+              <owl:withRestrictions>
+                <rdf:Description>
+                  <rdf:first>
+                    <rdf:Description>
+                      <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">50</xsd:minInclusive>
+                    </rdf:Description>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </owl:withRestrictions>
+            </rdfs:Datatype>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#RareItem">
+  <rdfs:subClassOf rdf:resource="#Item"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Item"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#droppedBy"/>
+          <owl:someValuesFrom rdf:resource="#BossMonster"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#PowerfulWeapon">
+  <rdfs:subClassOf rdf:resource="#Weapon"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Weapon"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasAttack"/>
+          <owl:someValuesFrom>
+            <rdfs:Datatype>
+              <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+              <owl:withRestrictions>
+                <rdf:Description>
+                  <rdf:first>
+                    <rdf:Description>
+                      <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</xsd:minInclusive>
+                    </rdf:Description>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </owl:withRestrictions>
+            </rdfs:Datatype>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#PlayerLevel50Obtainable">
+  <rdfs:subClassOf rdf:resource="#Item"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Item"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasLevel"/>
+          <owl:someValuesFrom>
+            <rdfs:Datatype>
+              <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+              <owl:withRestrictions>
+                <rdf:Description>
+                  <rdf:first>
+                    <rdf:Description>
+                      <xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">50</xsd:maxInclusive>
+                    </rdf:Description>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </owl:withRestrictions>
+            </rdfs:Datatype>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#droppedBy"/>
+          <owl:someValuesFrom>
+            <owl:Class>
+              <owl:intersectionOf rdf:parseType="Collection">
+                <rdf:Description rdf:about="#Monster"/>
+                <owl:Restriction>
+                  <owl:onProperty rdf:resource="#hasLevel"/>
+                  <owl:someValuesFrom>
+                    <rdfs:Datatype>
+                      <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                      <owl:withRestrictions>
+                        <rdf:Description>
+                          <rdf:first>
+                            <rdf:Description>
+                              <xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">55</xsd:maxInclusive>
+                            </rdf:Description>
+                          </rdf:first>
+                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                        </rdf:Description>
+                      </owl:withRestrictions>
+                    </rdfs:Datatype>
+                  </owl:someValuesFrom>
+                </owl:Restriction>
+              </owl:intersectionOf>
+            </owl:Class>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#RecommendedItem">
+  <rdfs:subClassOf rdf:resource="#Item"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#PlayerLevel50Obtainable"/>
+        <rdf:Description rdf:about="#RareItem"/>
+        <rdf:Description rdf:about="#PowerfulWeapon"/>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#RareItem"/>
+  <rdfs:subClassOf rdf:resource="#PowerfulWeapon"/>
+  <rdfs:subClassOf rdf:resource="#PlayerLevel50Obtainable"/>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#Dragon">
+  <rdf:type rdf:resource="#Monster"/>
+  <rdf:type rdf:resource="#BossMonster"/>
+  <hasLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">55</hasLevel>
+  <hasHP rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5000</hasHP>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Troll">
+  <rdf:type rdf:resource="#Monster"/>
+  <hasLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">30</hasLevel>
+  <hasHP rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1500</hasHP>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Goblin">
+  <rdf:type rdf:resource="#Monster"/>
+  <hasLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</hasLevel>
+  <hasHP rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</hasHP>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DragonKing">
+  <rdf:type rdf:resource="#Monster"/>
+  <rdf:type rdf:resource="#BossMonster"/>
+  <hasLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">70</hasLevel>
+  <hasHP rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10000</hasHP>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Excalibur">
+  <rdf:type rdf:resource="#Weapon"/>
+  <droppedBy rdf:resource="#Dragon"/>
+  <rdf:type rdf:resource="#RecommendedItem"/>
+  <hasLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">50</hasLevel>
+  <hasAttack rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">150</hasAttack>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#LegendarySword">
+  <rdf:type rdf:resource="#Weapon"/>
+  <droppedBy rdf:resource="#DragonKing"/>
+  <rdf:type rdf:resource="#RareItem"/>
+  <rdf:type rdf:resource="#PowerfulWeapon"/>
+  <hasLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</hasLevel>
+  <hasAttack rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">200</hasAttack>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SteelAxe">
+  <rdf:type rdf:resource="#Weapon"/>
+  <droppedBy rdf:resource="#Troll"/>
+  <rdf:type rdf:resource="#PlayerLevel50Obtainable"/>
+  <hasLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">25</hasLevel>
+  <hasAttack rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">80</hasAttack>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#IronSword">
+  <rdf:type rdf:resource="#Weapon"/>
+  <droppedBy rdf:resource="#Goblin"/>
+  <rdf:type rdf:resource="#PlayerLevel50Obtainable"/>
+  <hasLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</hasLevel>
+  <hasAttack rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">30</hasAttack>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DragonBow">
+  <rdf:type rdf:resource="#Weapon"/>
+  <droppedBy rdf:resource="#Dragon"/>
+  <rdf:type rdf:resource="#RecommendedItem"/>
+  <hasLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">45</hasLevel>
+  <hasAttack rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">120</hasAttack>
+</owl:NamedIndividual>
+
+
+</rdf:RDF>

@@ -1,0 +1,132 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://example.org/game.owl"
+         xmlns="http://example.org/game.owl#">
+
+<owl:Ontology rdf:about="http://example.org/game.owl"/>
+
+<owl:ObjectProperty rdf:about="#droppedBy">
+  <rdfs:domain rdf:resource="#Item"/>
+  <rdfs:range rdf:resource="#Monster"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#soldAt">
+  <rdfs:domain rdf:resource="#Item"/>
+  <rdfs:range rdf:resource="#Shop"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#hasLevel">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasName">
+  <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasAttack">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Weapon"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasDefense">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Armor"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasPrice">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Item"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#Item">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Equipment">
+  <rdfs:subClassOf rdf:resource="#Item"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Weapon">
+  <rdfs:subClassOf rdf:resource="#Equipment"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Sword">
+  <rdfs:subClassOf rdf:resource="#Weapon"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Armor">
+  <rdfs:subClassOf rdf:resource="#Equipment"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Consumable">
+  <rdfs:subClassOf rdf:resource="#Item"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Monster">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Shop">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#Excalibur">
+  <rdf:type rdf:resource="#Sword"/>
+  <droppedBy rdf:resource="#Dragon"/>
+  <soldAt rdf:resource="#WeaponShop"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Excalibur</hasName>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">엑스칼리버</hasName>
+  <hasLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">50</hasLevel>
+  <hasAttack rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">150</hasAttack>
+  <hasPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10000</hasPrice>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DragonBow">
+  <rdf:type rdf:resource="#Weapon"/>
+  <droppedBy rdf:resource="#Dragon"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dragon Bow</hasName>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">드래곤의 활</hasName>
+  <hasLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">45</hasLevel>
+  <hasAttack rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">120</hasAttack>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#IronArmor">
+  <rdf:type rdf:resource="#Armor"/>
+  <soldAt rdf:resource="#WeaponShop"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Iron Armor</hasName>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">철갑옷</hasName>
+  <hasLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">30</hasLevel>
+  <hasDefense rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">80</hasDefense>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Dragon">
+  <rdf:type rdf:resource="#Monster"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dragon</hasName>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">드래곤</hasName>
+  <hasLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">55</hasLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Slime">
+  <rdf:type rdf:resource="#Monster"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Slime</hasName>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">슬라임</hasName>
+  <hasLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</hasLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#WeaponShop">
+  <rdf:type rdf:resource="#Shop"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Weapon Shop</hasName>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">무기 상점</hasName>
+</owl:NamedIndividual>
+
+
+</rdf:RDF>

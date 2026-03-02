@@ -1,0 +1,68 @@
+@prefix game: <http://example.org/game#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+game:item_I001 a game:Weapon ;
+    game:droppedBy game:monster_M001 ;
+    game:hasAttack 150 ;
+    game:hasLevel 50 ;
+    game:hasName "Excalibur" ;
+    game:itemID "I001" .
+
+game:item_I002 a game:Weapon ;
+    game:droppedBy game:monster_M002 ;
+    game:hasAttack 200 ;
+    game:hasLevel 60 ;
+    game:hasName "LegendarySword" ;
+    game:itemID "I002" .
+
+game:item_I003 a game:Weapon ;
+    game:droppedBy game:monster_M003 ;
+    game:hasAttack 80 ;
+    game:hasLevel 25 ;
+    game:hasName "SteelAxe" ;
+    game:itemID "I003" .
+
+game:item_I004 a game:Weapon ;
+    game:droppedBy game:monster_M004 ;
+    game:hasAttack 30 ;
+    game:hasLevel 10 ;
+    game:hasName "IronSword" ;
+    game:itemID "I004" .
+
+game:item_I005 a game:Weapon ;
+    game:droppedBy game:monster_M004 ;
+    game:hasAttack 15 ;
+    game:hasLevel 1 ;
+    game:hasName "WoodenBow" ;
+    game:itemID "I005" .
+
+game:monster_M005 a game:Monster ;
+    game:hasHP 50 ;
+    game:hasLevel 5 ;
+    game:hasName "Slime" ;
+    game:monsterID "M005" .
+
+game:monster_M001 a game:Monster ;
+    game:hasHP 5000 ;
+    game:hasLevel 55 ;
+    game:hasName "Dragon" ;
+    game:monsterID "M001" .
+
+game:monster_M002 a game:Monster ;
+    game:hasHP 10000 ;
+    game:hasLevel 70 ;
+    game:hasName "DragonKing" ;
+    game:monsterID "M002" .
+
+game:monster_M003 a game:Monster ;
+    game:hasHP 1500 ;
+    game:hasLevel 30 ;
+    game:hasName "Troll" ;
+    game:monsterID "M003" .
+
+game:monster_M004 a game:Monster ;
+    game:hasHP 100 ;
+    game:hasLevel 15 ;
+    game:hasName "Goblin" ;
+    game:monsterID "M004" .
+
